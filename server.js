@@ -12,7 +12,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 app.use(cors({
-    origin: "http://localhost:5173",
+    origin: "https://kem-goodricke-client.vercel.app",
 }))
 
 app.use("/api/v1/goodricke",goodrickeRouter)
@@ -38,10 +38,10 @@ await dbConnect().then(() => {
     app.get("/", (req, res) => {
         res.send("Hello, World!");
     });
-    /*
+    
     setInterval(async() => {
-        await fetch(`https://kem-horlicks-server.onrender.com/api/v1/horlicks/health`,{method:"GET"});
+        await fetch(`https://kem-goodricke-server.onrender.com/api/v1/goodricke/health`,{method:"GET"});
     }, 14 * 60 * 1000);
-    */
+    
     
 });
